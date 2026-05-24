@@ -28,7 +28,7 @@ int8_t KEY(int8_t value){
 }
 
 uint8_t KEYu(uint8_t value){
-    if (value == 0b10100000 || value == 0xAA)
+    if (value == 0x80 || value == 0xAA)
     {
         value -= 0b01;
     }
@@ -136,8 +136,6 @@ void  loop()
         L.y = Ps3.data.analog.stick.ly;
         R.x = Ps3.data.analog.stick.rx;
         R.y = Ps3.data.analog.stick.ry;
-
-
         
         //Monitor
 /*         Serial.print("128,-128,LX=,"); //プロッタ用基準線
@@ -154,14 +152,13 @@ void  loop()
         Serial.print(Ps3.data.sensor.accelerometer.y);
         Serial.print(",SZ=,");
         Serial.println(Ps3.data.sensor.accelerometer.z);   */
-        Serial.print(",L2(a)=");
-        Serial.print(Ps3.data.analog.button.l2);
-        Serial.print(",R2(a)=,");
-        Serial.println(Ps3.data.analog.button.r2);
+        //Serial.print(",L2(a)=");
+        //Serial.print(Ps3.data.analog.button.l2);
+        //Serial.print(",R2(a)=,");
+        //Serial.println(Ps3.data.analog.button.r2);
         
 
         //送信
-/* 
         Serial.write(start);       //1(開始)
         Serial.write(KEY(L.x));    //2
         Serial.write(KEY(L.y));    //3
@@ -171,17 +168,16 @@ void  loop()
         Serial.write(tap.value);   //7
         Serial.write(KEYu(uint8_t(Ps3.data.analog.button.l2)));
         Serial.write(KEYu(uint8_t(Ps3.data.analog.button.r2)));
-        Serial.write(0xAA);        //8(終止)  */
+        Serial.write(0xAA);        //8(終止)  
     }
     else
     {
-/* 
         Serial.write(start);       //1
-        for (int i = 0; i < 6; i++)
+        for (int i = 0; i < 8; i++)
         {
             Serial.write(0xDD);    //2
         }
-        Serial.write(0xAA); */
+        Serial.write(0xAA);
     } 
     delay(1);
 }
